@@ -91,11 +91,16 @@
     });
   }
 
-  /* ---------- header state ---------- */
+  /* ---------- header state + scroll progress ---------- */
   var topbar = document.getElementById("topbar");
+  var progress = document.getElementById("scrollProgress");
   function onScroll() {
     if (!topbar) return;
     topbar.classList.toggle("stuck", window.scrollY > 8);
+    if (!progress) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -140,6 +145,27 @@
     return node;
   }
 
+  var APP_MOCK =
+    '<div class="mock-stage">' +
+      '<div class="mock-phone">' +
+        '<span class="mp-bar"></span>' +
+        '<div class="mp-head">' +
+          '<span class="mp-logo"></span>' +
+          '<span class="mp-title" data-ar="Elkshif eFootbool" data-en="Elkshif eFootbool">Elkshif eFootbool</span>' +
+        '</div>' +
+        '<div class="mp-hero">' +
+          '<b data-ar="بطولة الأندية" data-en="Clubs cup">بطولة الأندية</b>' +
+          '<span data-ar="الجولة الأولى · ٨ مباريات" data-en="Round one · 8 matches">الجولة الأولى · ٨ مباريات</span>' +
+        '</div>' +
+        '<div class="mp-row"><i></i><span data-ar="مباراة ١" data-en="Match 1">مباراة ١</span><em>3 : 2</em></div>' +
+        '<div class="mp-row"><i></i><span data-ar="مباراة ٢" data-en="Match 2">مباراة ٢</span><em>1 : 1</em></div>' +
+        '<div class="mp-row"><i></i><span data-ar="مباراة ٣" data-en="Match 3">مباراة ٣</span><em>4 : 0</em></div>' +
+        '<div class="mp-row"><i></i><span data-ar="مباراة ٤" data-en="Match 4">مباراة ٤</span><em>2 : 2</em></div>' +
+        '<div class="mp-vote"><b data-ar="تصويت: أفضل لاعب" data-en="Vote: best player">تصويت: أفضل لاعب</b><i></i></div>' +
+        '<div class="mp-nav"><i class="on"></i><i></i><i></i><i></i><i></i></div>' +
+      '</div>' +
+    '</div>';
+
   function renderProjects() {
     if (!grid || !projects) return;
     grid.innerHTML = "";
@@ -148,7 +174,11 @@
       var title = project.title[lang] || project.title.ar;
 
       var shot = el("div", "project-shot");
-      if (project.image) {
+      if (project.preview === "efootbool") {
+        shot.classList.add("has-mock");
+        shot.insertAdjacentHTML("beforeend", APP_MOCK);
+        applyStaticText(lang);
+      } else if (project.image) {
         var img = el("img");
         img.src = project.image;
         img.alt = title;
@@ -168,8 +198,8 @@
         ph2.textContent = (project.id || "").slice(0, 2).toUpperCase();
         shot.appendChild(ph2);
       }
-      if (project.note) {
-        var badge = el("span", "shot-note");
+      if (project.note && !project.preview) {
+        var badge = el("span", "shot-note" + (project.dev ? " dev" : ""));
         badge.textContent = project.note[lang] || project.note.ar;
         shot.appendChild(badge);
       }
@@ -180,7 +210,10 @@
       top.appendChild(text(el("span", "project-idx"), String(index + 1).padStart(2, "0")));
       body.appendChild(top);
 
-      if (project.kicker) body.appendChild(text(el("p", "project-kicker"), project.kicker[lang] || project.kicker.ar));
+      if (project.kicker) {
+        var kicker = text(el("p", "project-kicker" + (project.dev ? " is-dev" : "")), project.kicker[lang] || project.kicker.ar);
+        body.appendChild(kicker);
+      }
       body.appendChild(text(el("p", "project-desc"), project.desc[lang] || project.desc.ar));
 
       if (project.tags && project.tags.length) {
@@ -198,7 +231,7 @@
         link.appendChild(text(el("span"), label));
         link.insertAdjacentHTML("beforeend", ARROWS);
         body.appendChild(link);
-      } else if (project.note) {
+      } else if (project.note && !project.dev) {
         var note = el("p", "project-note");
         note.textContent = project.note[lang] || project.note.ar;
         body.appendChild(note);
