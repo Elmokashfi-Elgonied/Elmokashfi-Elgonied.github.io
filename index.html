@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=2">
+<link rel="stylesheet" href="assets/styles.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main" data-ar="تجاوز إلى المحتوى" data-en="Skip to content">تجاوز إلى المحتوى</a>
@@ -51,6 +51,7 @@
       </button>
     </div>
   </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
@@ -194,7 +195,7 @@
       <header class="sec-head reveal">
         <span class="sec-num">03</span>
         <h2 data-ar="المشاريع" data-en="Projects">المشاريع</h2>
-        <p class="sec-sub" data-ar="مواقع وأنظمة بنيتها ومنشورة الآن." data-en="Sites and systems I built, live now.">مواقع وأنظمة بنيتها ومنشورة الآن.</p>
+        <p class="sec-sub" data-ar="مواقع وأنظمة بنيتها بنفسي: بعضها منشور ويعمل الآن، وبعضها قيد التطوير." data-en="Sites and systems I built myself: some are live now, others are in development.">مواقع وأنظمة بنيتها بنفسي: بعضها منشور ويعمل الآن، وبعضها قيد التطوير.</p>
       </header>
       <div class="project-grid" id="projectGrid">
         <noscript><p data-ar="المشاريع تحتاج JavaScript." data-en="Projects need JavaScript.">المشاريع تحتاج JavaScript.</p></noscript>
@@ -234,9 +235,13 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <p class="footer-name" dir="auto">© <span id="year">2026</span> المكاشفي الجنيد / Elmokashfi Elgonied</p>
+    <p class="footer-meta">
+      <span data-ar="بُني من الصفر" data-en="Built from scratch">بُني من الصفر</span>
+      <span data-ar="آخر تحديث: ديسمبر ٢٠٢٦" data-en="Last updated: December 2026">آخر تحديث: ديسمبر ٢٠٢٦</span>
+    </p>
   </div>
 </footer>
 
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>
