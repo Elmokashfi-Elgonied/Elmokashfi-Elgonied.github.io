@@ -4,7 +4,6 @@
       "id": "efootbool",
       "featured": true,
       "dev": true,
-      "preview": "efootbool",
       "kicker": {
         "ar": "تطبيق جوال · قيد التطوير",
         "en": "Mobile app · in development"
@@ -29,7 +28,7 @@
         "ar": "قيد التطوير · نسخة 0.1 للمعاينة",
         "en": "In development · 0.1 preview"
       },
-      "image": null
+      "image": "assets/projects/efootbool-cover.jpg"
     },
     {
       "id": "qadiriyya",
