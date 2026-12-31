@@ -145,27 +145,6 @@
     return node;
   }
 
-  var APP_MOCK =
-    '<div class="mock-stage">' +
-      '<div class="mock-phone">' +
-        '<span class="mp-bar"></span>' +
-        '<div class="mp-head">' +
-          '<span class="mp-logo"></span>' +
-          '<span class="mp-title" data-ar="Elkshif eFootbool" data-en="Elkshif eFootbool">Elkshif eFootbool</span>' +
-        '</div>' +
-        '<div class="mp-hero">' +
-          '<b data-ar="بطولة الأندية" data-en="Clubs cup">بطولة الأندية</b>' +
-          '<span data-ar="الجولة الأولى · ٨ مباريات" data-en="Round one · 8 matches">الجولة الأولى · ٨ مباريات</span>' +
-        '</div>' +
-        '<div class="mp-row"><i></i><span data-ar="مباراة ١" data-en="Match 1">مباراة ١</span><em>3 : 2</em></div>' +
-        '<div class="mp-row"><i></i><span data-ar="مباراة ٢" data-en="Match 2">مباراة ٢</span><em>1 : 1</em></div>' +
-        '<div class="mp-row"><i></i><span data-ar="مباراة ٣" data-en="Match 3">مباراة ٣</span><em>4 : 0</em></div>' +
-        '<div class="mp-row"><i></i><span data-ar="مباراة ٤" data-en="Match 4">مباراة ٤</span><em>2 : 2</em></div>' +
-        '<div class="mp-vote"><b data-ar="تصويت: أفضل لاعب" data-en="Vote: best player">تصويت: أفضل لاعب</b><i></i></div>' +
-        '<div class="mp-nav"><i class="on"></i><i></i><i></i><i></i><i></i></div>' +
-      '</div>' +
-    '</div>';
-
   function renderProjects() {
     if (!grid || !projects) return;
     grid.innerHTML = "";
@@ -174,11 +153,7 @@
       var title = project.title[lang] || project.title.ar;
 
       var shot = el("div", "project-shot");
-      if (project.preview === "efootbool") {
-        shot.classList.add("has-mock");
-        shot.insertAdjacentHTML("beforeend", APP_MOCK);
-        applyStaticText(lang);
-      } else if (project.image) {
+      if (project.image) {
         var img = el("img");
         img.src = project.image;
         img.alt = title;
