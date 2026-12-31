@@ -643,63 +643,6 @@ html[data-theme="light"] .project-card:hover{border-color:rgba(169,128,58,.42)}
 }
 .project-tags li{background:rgba(255,255,255,.06)}
 
-/* ---------- app preview (eFootbool card) ---------- */
-.project-shot.has-mock{background:none;aspect-ratio:1/1}
-.project-shot.has-mock::after{display:none}
-.mock-stage{
-  position:absolute;inset:0;display:grid;place-items:center;padding:14px;
-  background:
-    radial-gradient(120% 100% at 15% 0%,rgba(232,195,122,.22),transparent 58%),
-    radial-gradient(120% 100% at 95% 100%,rgba(61,220,151,.18),transparent 58%),
-    linear-gradient(160deg,#0b1223,#05080f 72%);
-}
-.mock-stage::before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;
-  background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
-  background-size:16px 16px;
-  -webkit-mask-image:radial-gradient(70% 62% at 50% 42%,#000,transparent);
-  mask-image:radial-gradient(70% 62% at 50% 42%,#000,transparent);
-}
-.mock-phone{
-  position:relative;height:88%;width:auto;max-width:74%;aspect-ratio:9/17.4;border-radius:18px;padding:7px 7px 6px;
-  display:flex;flex-direction:column;gap:5px;overflow:hidden;
-  background:linear-gradient(180deg,#0e1728,#070c16);
-  border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 26px 52px -26px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.10);
-}
-.mp-bar{width:34%;height:3px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 auto 1px;flex:none}
-.mp-head{display:flex;align-items:center;gap:4px;flex:none}
-.mp-logo{width:12px;height:12px;border-radius:4px;background:linear-gradient(140deg,#f3dfb4,#c99f52);flex:none}
-.mp-title{font-size:6.6px;font-weight:700;color:#eef2f8;line-height:1.25}
-.mp-sub{font-size:5px;color:rgba(238,242,248,.55);line-height:1.25}
-.mp-hero{
-  border-radius:7px;padding:5px 6px;display:flex;flex-direction:column;gap:2px;flex:none;
-  background:linear-gradient(150deg,rgba(232,195,122,.24),rgba(232,195,122,.05));
-  border:1px solid rgba(232,195,122,.32);
-}
-.mp-hero b{font-size:6.6px;font-weight:800;color:#f3dfb4}
-.mp-hero span{font-size:5px;color:rgba(238,242,248,.62)}
-.mp-row{
-  display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none;
-  padding:4px 5px;border-radius:6px;
-  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
-}
-.mp-row i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16);flex:none}
-.mp-row span{flex:1;font-size:5.2px;color:rgba(238,242,248,.80);line-height:1.25}
-.mp-row em{font-style:normal;font-family:var(--font-en);font-size:5.6px;font-weight:700;color:#f3dfb4;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
-.mp-vote{
-  flex:none;border-radius:6px;padding:4px 5px;display:flex;flex-direction:column;gap:3px;
-  background:rgba(232,195,122,.10);border:1px solid rgba(232,195,122,.22);
-}
-.mp-vote b{font-size:5.2px;color:#f3dfb4;font-weight:700}
-.mp-vote i{display:block;height:2.5px;border-radius:99px;background:linear-gradient(90deg,#f0d9a8,rgba(240,217,168,.25));width:72%}
-.mp-nav{
-  margin-top:auto;display:flex;align-items:center;justify-content:space-between;flex:none;
-  padding-top:4px;border-top:1px solid rgba(255,255,255,.09);
-}
-.mp-nav i{width:5px;height:5px;border-radius:2px;background:rgba(255,255,255,.22)}
-.mp-nav i.on{background:#f0d9a8;box-shadow:0 0 8px rgba(240,217,168,.85)}
-
 /* ---------- footer ---------- */
 .footer{
   border-top:1px solid var(--line);
@@ -736,10 +679,4 @@ html[data-theme="light"] .project-kicker.is-dev{
   .about-goal{margin-top:auto}
   .about-cards{grid-template-rows:repeat(3,minmax(0,1fr))}
   .about-cards .mini-card{display:flex;flex-direction:column;justify-content:center}
-}
-
-/* featured app-preview card: give the phone room on wide screens */
-@media (min-width:760px){
-  .project-card.featured .project-shot.has-mock{flex:.92;aspect-ratio:auto;min-height:340px}
-  .project-card.featured .mock-phone{height:94%;max-width:64%}
 }
